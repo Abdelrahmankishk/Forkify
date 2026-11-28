@@ -27,124 +27,194 @@
     <!-- ! Styles.css -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  
-<body class="bg-espresso font-body text-cream antialiased">
 
-  <!-- ============ HERO + SEARCH ============ -->
-  <header class="relative overflow-hidden border-b border-claret">
-    <div class="hero-plate" aria-hidden="true"></div>
-
-    <div class="relative mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pb-28">
-      <a href="#" class="inline-flex items-center gap-3 font-display text-2xl font-bold">
-        <span class="grid size-11 place-items-center rounded-full bg-chili">
-          <i class="fa-solid fa-utensils"></i>
-        </span>
-        Forkify
-      </a>
-
-      <div class="mt-16 max-w-3xl sm:mt-24">
-        <h1 class="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl">
-          Search a dish,<br> find the recipe.
-        </h1>
-        <p class="mt-6 max-w-xl text-lg text-cream/75">
-          Type a dish or an ingredient, then open any result to see its ingredients, servings and cooking time.
-        </p>
-
-        <form id="searchForm" role="search" class="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row">
-          <label for="searchInput" class="sr-only">Search recipes</label>
-          <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-cream/50"></i>
-            <input
-              id="searchInput"
-              name="query"
-              type="search"
-              autocomplete="off"
-              placeholder="Try pizza, pasta or salad"
-              class="w-full user-invalid:border-black-500 rounded-full border border-claret bg-bordeaux py-4 pl-13 pr-5 text-lg text-cream placeholder:text-cream/50 focus:border-chili focus:outline-none focus:ring-4 focus:ring-chili/30"
-            >
-          </div>
-             
-          <button
-            id="searchBtn"
-            class="search-btn rounded-full bg-chili px-8 py-4 text-lg font-semibold text-cream"
-          >
-            Search
-          </button>
-        </form>
-         <div id="searchValidation" class="hidden mt-3 max-w-2xl" role="alert">
-      <div class="validation-msg flex items-center gap-3 rounded-2xl border border-chili bg-garnet/40 px-4 py-3">
-        <i class="fa-solid fa-circle-exclamation shrink-0 text-lg"></i>
-        <span id="searchValidationMessage">Enter a valid dish or ingredient, like pizza or chicken.</span>
-      </div>
-    </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- ============ ALERT (hidden until the API returns a problem) ============ -->
-    <section id="alertSection" class="hidden mb-10 px-4 pt-10 sm:px-6" role="alert">
-      <div class="reveal mx-auto flex max-w-6xl items-start gap-4 rounded-2xl border border-chili bg-garnet/40 p-5 sm:items-center sm:p-6">
-        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-chili text-lg">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-        </span>
-        <div>
-          <h2 class="font-display text-xl font-semibold">No recipes found</h2>
-          <p id="alertMessage" class="mt-1 text-cream/80">
-            We couldn't find a recipe for that search. Check the spelling or try another dish or ingredient.
-          </p>
+  <body class="bg-espresso font-body text-cream antialiased">
+    <div
+      id="loadingSpinner"
+      class="hidden loading-overlay"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        class="flex h-full flex-col items-center justify-center gap-5 text-center"
+      >
+        <div class="relative grid size-20 place-items-center">
+          <span
+            class="loading-ring absolute inset-0 rounded-full"
+            aria-hidden="true"
+          ></span>
+          <i
+            class="loading-icon fa-solid fa-utensils text-xl"
+            aria-hidden="true"
+          ></i>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ RESULTS (static data) ============ -->
-    <section id="recipesSection" class="px-4 py-16 sm:px-6" aria-labelledby="resultsTitle">
-      <div class="mx-auto max-w-6xl">
-        <h2 id="resultsTitle" class="font-display text-3xl font-bold">Recipes</h2>
-
-        <div id="recipesGrid" class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============ RECIPE MODAL (hidden until a recipe is clicked) ============ -->
-  <div id="recipeModal" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
-    <div id="modalOverlay" class="modal-overlay flex h-full items-center justify-center bg-espresso/85 p-4 backdrop-blur-sm sm:p-6">
-      <div class="modal-panel relative w-full max-w-5xl">
-
-        <button
-          id="closeModalBtn"
-          type="button"
-          aria-label="Close recipe"
-          class="cursor-pointer close-btn absolute right-5 top-3 z-20 grid size-11 place-items-center rounded-full border border-claret bg-espresso/80 text-lg"
+        <span
+          id="loadingMessage"
+          class="font-display text-lg font-semibold text-cream/80"
+          >Loading recipes…</span
         >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      </div>
+    </div>
+    <!-- ============ HERO + SEARCH ============ -->
+    <header class="relative overflow-hidden border-b border-claret">
+      <div class="hero-plate" aria-hidden="true"></div>
 
-        <div  class="modal-scroll max-h-[88dvh] overflow-y-auto rounded-[2rem] border border-claret bg-bordeaux">
+      <div class="relative mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pb-28">
+        <a
+          href="#"
+          class="inline-flex items-center gap-3 font-display text-2xl font-bold"
+        >
+          <span class="grid size-11 place-items-center rounded-full bg-chili">
+            <i class="fa-solid fa-utensils"></i>
+          </span>
+          Forkify
+        </a>
 
-          <!-- Recipe details -->
-           <div id="recipeDetails">
-            
+        <div class="mt-16 max-w-3xl sm:mt-24">
+          <h1
+            class="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl"
+          >
+            Search a dish,<br />
+            find the recipe.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-cream/75">
+            Type a dish or an ingredient, then open any result to see its
+            ingredients, servings and cooking time.
+          </p>
+
+          <form
+            id="searchForm"
+            role="search"
+            class="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row"
+          >
+            <label for="searchInput" class="sr-only">Search recipes</label>
+            <div class="relative flex-1">
+              <i
+                class="fa-solid fa-magnifying-glass pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-cream/50"
+              ></i>
+              <input
+                id="searchInput"
+                name="query"
+                type="search"
+                autocomplete="off"
+                placeholder="Try pizza, pasta or salad"
+                class="w-full user-invalid:border-black-500 rounded-full border border-claret bg-bordeaux py-4 pl-13 pr-5 text-lg text-cream placeholder:text-cream/50 focus:border-chili focus:outline-none focus:ring-4 focus:ring-chili/30"
+              />
+            </div>
+
+            <button
+              id="searchBtn"
+              class="search-btn rounded-full bg-chili px-8 py-4 text-lg font-semibold text-cream"
+            >
+              Search
+            </button>
+          </form>
+          <div id="searchValidation" class="hidden mt-3 max-w-2xl" role="alert">
+            <div
+              class="validation-msg flex items-center gap-3 rounded-2xl border border-chili bg-garnet/40 px-4 py-3"
+            >
+              <i class="fa-solid fa-circle-exclamation shrink-0 text-lg"></i>
+              <span id="searchValidationMessage"
+                >Enter a valid dish or ingredient, like pizza or chicken.</span
+              >
+            </div>
           </div>
-<div id="recipeError" class=" px-6 py-20 text-center" role="alert">
-            <span class="mx-auto grid size-16 place-items-center rounded-full bg-chili text-2xl">
-              <i class="fa-regular fa-face-frown"></i>
-            </span>
-            <h2 class="mt-6 font-display text-3xl font-bold">This recipe didn't load</h2>
-            <p id="recipeErrorMessage" class="mx-auto mt-3 max-w-md text-cream/80">
-              The recipe details could not be retrieved. select the recipe or other recipe.
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ ALERT (hidden until the API returns a problem) ============ -->
+      <section
+        id="alertSection"
+        class="hidden mb-10 px-4 pt-10 sm:px-6"
+        role="alert"
+      >
+        <div
+          class="reveal mx-auto flex max-w-6xl items-start gap-4 rounded-2xl border border-chili bg-garnet/40 p-5 sm:items-center sm:p-6"
+        >
+          <span
+            class="grid size-12 shrink-0 place-items-center rounded-full bg-chili text-lg"
+          >
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </span>
+          <div>
+            <h2 class="font-display text-xl font-semibold">No recipes found</h2>
+            <p id="alertMessage" class="mt-1 text-cream/80">
+              We couldn't find a recipe for that search. Check the spelling or
+              try another dish or ingredient.
             </p>
           </div>
         </div>
-        
+      </section>
+
+      <!-- ============ RESULTS (static data) ============ -->
+      <section
+        id="recipesSection"
+        class="px-4 py-16 sm:px-6"
+        aria-labelledby="resultsTitle"
+      >
+        <div class="mx-auto max-w-6xl">
+          <h2 id="resultsTitle" class="font-display text-3xl font-bold">
+            Recipes
+          </h2>
+
+          <div
+            id="recipesGrid"
+            class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RECIPE MODAL (hidden until a recipe is clicked) ============ -->
+    <div
+      id="recipeModal"
+      class="hidden fixed inset-0 z-50"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailsTitle"
+    >
+      <div
+        id="modalOverlay"
+        class="modal-overlay flex h-full items-center justify-center bg-espresso/85 p-4 backdrop-blur-sm sm:p-6"
+      >
+        <div class="modal-panel relative w-full max-w-5xl">
+          <button
+            id="closeModalBtn"
+            type="button"
+            aria-label="Close recipe"
+            class="cursor-pointer close-btn absolute right-5 top-3 z-20 grid size-11 place-items-center rounded-full border border-claret bg-espresso/80 text-lg"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <div
+            class="modal-scroll max-h-[88dvh] overflow-y-auto rounded-[2rem] border border-claret bg-bordeaux"
+          >
+            <!-- Recipe details -->
+            <div id="recipeDetails"></div>
+            <div id="recipeError" class="px-6 py-20 text-center" role="alert">
+              <span
+                class="mx-auto grid size-16 place-items-center rounded-full bg-chili text-2xl"
+              >
+                <i class="fa-regular fa-face-frown"></i>
+              </span>
+              <h2 class="mt-6 font-display text-3xl font-bold">
+                This recipe didn't load
+              </h2>
+              <p
+                id="recipeErrorMessage"
+                class="mx-auto mt-3 max-w-md text-cream/80"
+              >
+                The recipe details could not be retrieved. select the recipe or
+                other recipe.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
+      <script src="js/index.js"></script>
     </div>
-    <script src="js/index.js"></script>
-  </div>
+  </body>
 </html>

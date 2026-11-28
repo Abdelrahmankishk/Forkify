@@ -11,6 +11,7 @@ const closeModalBtn = document.getElementById("closeModalBtn");
 const recipebox = document.getElementById("recipeDetails");
 const recipeError = document.getElementById("recipeError");
 const modalOverlay = document.getElementById("modalOverlay");
+const loadingSpinner = document.getElementById("loadingSpinner");
 
 getRecipes();
 
@@ -27,6 +28,7 @@ searchForm.addEventListener("submit", function (e) {
 
 async function getRecipes(search = "pizza") {
   try {
+    loadingSpinner.classList.remove("hidden");
     let response = await fetch(
       `https://forkify-api.jonas.io/api/v2/recipes?search=${search}&key=0ab7a5b5-e3b5-4f74-a843-bde4916403eb`,
     );
@@ -38,6 +40,7 @@ async function getRecipes(search = "pizza") {
     RecipesAlert.classList.add("hidden");
 
     displayRecipes(data.data.recipes);
+    loadingSpinner.classList.add("hidden");
   } catch (e) {
     recipesSection.classList.add("hidden");
     RecipesAlert.classList.remove("hidden");
@@ -82,13 +85,16 @@ function displayRecipes(recipes) {
 async function GetRecipeWithCertainId(id) {
   try {
     recipeDetail.classList.remove("hidden");
+    loadingSpinner.classList.remove("hidden");
     let response = await fetch(
       `https://forkify-api.jonas.io/api/v2/recipes/${id}?key=0ab7a5b5-e3b5-4f74-a843-bde4916403eb`,
     );
     let data = await response.json();
 
-    recipeError.classList.add("hidden");
     dispalyRecipeDetails(data.data.recipe);
+    recipeError.classList.add("hidden");
+
+    loadingSpinner.classList.add("hidden");
   } catch (e) {
     recipeError.classList.remove("hidden");
   }

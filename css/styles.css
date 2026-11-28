@@ -471,3 +471,67 @@ header p {
     transition: none !important;
   }
 }
+/* Forkify: loading spinner
+   Styles for the #loadingSpinner block in loading.html.
+   Colors come from the Tailwind theme defined in the page. */
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Full-screen layer that sits on top of everything, including the recipe modal.
+   position: fixed pins it to the screen and z-index puts it above the modal.
+   It does not set "display", so the Tailwind "hidden" class still hides it. */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: color-mix(in srgb, var(--color-espresso) 85%, transparent);
+  backdrop-filter: blur(4px);
+  animation: loading-fade 0.25s ease-out backwards;
+}
+
+/* A red arc turns around a darker track, like the rim of a plate */
+.loading-ring {
+  border: 6px solid var(--color-claret);
+  border-top-color: var(--color-chili);
+  animation: loading-spin 0.9s linear infinite;
+}
+
+/* The fork and knife in the middle pulse softly */
+.loading-icon {
+  animation: loading-pulse 1.4s ease-in-out infinite;
+}
+
+/* Reduced motion: the ring pulses instead of turning */
+@media (prefers-reduced-motion: reduce) {
+  .loading-overlay,
+  .loading-icon {
+    animation: none;
+  }
+
+  .loading-ring {
+    animation: loading-pulse 1.6s ease-in-out infinite;
+  }
+}

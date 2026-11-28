@@ -1,15 +1,34 @@
 const RecipesAlert = document.getElementById("alertSection");
 const recipesSection = document.getElementById("recipesSection");
 const recipesGrid = document.getElementById("recipesGrid");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchForm = document.getElementById("searchForm");
+const todoRegex = /\S/;
+const todoError = document.getElementById("searchValidation");
 
 getRecipes();
 
+searchBtn.addEventListener("click", function () {
+  if (validateTodoInput()) {
+    getRecipes(searchInput.value);
+  }
+});
+
+searchForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+});
 async function getRecipes(search = "pizza") {
   try {
     let response = await fetch(
       `https://forkify-api.jonas.io/api/v2/recipes?search=${search}&key=0ab7a5b5-e3b5-4f74-a843-bde4916403eb`,
     );
     let data = await response.json();
+    if (data.results === 0) {
+      throw exception;
+    }
+    recipesSection.classList.remove("hidden");
+    RecipesAlert.classList.add("hidden");
 
     displayRecipes(data.data.recipes);
   } catch (e) {
@@ -65,4 +84,13 @@ function displayRecipes(recipes) {
     `;
   }
   recipesGrid.innerHTML = box;
+}
+
+function validateTodoInput() {
+  const isValid = todoRegex.test(searchInput.value);
+
+  // Update validation message
+  todoError.classList.toggle("hidden", isValid);
+
+  return isValid;
 }

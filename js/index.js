@@ -44,6 +44,7 @@ async function getRecipes(search = "pizza") {
   } catch (e) {
     recipesSection.classList.add("hidden");
     RecipesAlert.classList.remove("hidden");
+    loadingSpinner.classList.add("hidden");
   }
 }
 
@@ -97,6 +98,7 @@ async function GetRecipeWithCertainId(id) {
     loadingSpinner.classList.add("hidden");
   } catch (e) {
     recipeError.classList.remove("hidden");
+    loadingSpinner.classList.add("hidden");
   }
 }
 

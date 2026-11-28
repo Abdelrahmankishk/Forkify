@@ -10,6 +10,7 @@ const recipeDetail = document.getElementById("recipeModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const recipebox = document.getElementById("recipeDetails");
 const recipeError = document.getElementById("recipeError");
+const modalOverlay = document.getElementById("modalOverlay");
 
 getRecipes();
 
@@ -194,3 +195,15 @@ function dispalyRecipeDetails(recipe) {
 
   recipebox.innerHTML = box;
 }
+
+document.addEventListener("click", function (e) {
+  if (e.target === modalOverlay) {
+    recipeDetail.classList.add("hidden");
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    recipeDetail.classList.add("hidden");
+  }
+});

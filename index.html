@@ -10,11 +10,321 @@
 
     <!-- * Tailwind 4.3 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        --color-espresso: #250902;
+        --color-bordeaux: #38040e;
+        --color-claret: #640d14;
+        --color-garnet: #800e13;
+        --color-chili: #ad2831;
+        --color-cream: #fbeee6; /* text only, so the dark palette stays readable */
 
+        --font-display:
+          "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+        --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
     <!-- ! Styles.css -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  
+<body class="bg-espresso font-body text-cream antialiased">
+
+  <!-- ============ HERO + SEARCH ============ -->
+  <header class="relative overflow-hidden border-b border-claret">
+    <div class="hero-plate" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pb-28">
+      <a href="#" class="inline-flex items-center gap-3 font-display text-2xl font-bold">
+        <span class="grid size-11 place-items-center rounded-full bg-chili">
+          <i class="fa-solid fa-utensils"></i>
+        </span>
+        Forkify
+      </a>
+
+      <div class="mt-16 max-w-3xl sm:mt-24">
+        <h1 class="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl">
+          Search a dish,<br> find the recipe.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-cream/75">
+          Type a dish or an ingredient, then open any result to see its ingredients, servings and cooking time.
+        </p>
+
+        <form id="searchForm" role="search" class="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row">
+          <label for="searchInput" class="sr-only">Search recipes</label>
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-cream/50"></i>
+            <input
+              id="searchInput"
+              name="query"
+              type="search"
+              autocomplete="off"
+              placeholder="Try pizza, pasta or salad"
+              class="w-full rounded-full border border-claret bg-bordeaux py-4 pl-13 pr-5 text-lg text-cream placeholder:text-cream/50 focus:border-chili focus:outline-none focus:ring-4 focus:ring-chili/30"
+            >
+          </div>
+          <button
+            id="searchBtn"
+            type="submit"
+            class="search-btn rounded-full bg-chili px-8 py-4 text-lg font-semibold text-cream"
+          >
+            Search
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ ALERT (hidden until the API returns a problem) ============ -->
+    <section id="alertSection" class="hidden px-4 pt-10 sm:px-6" role="alert">
+      <div class="reveal mx-auto flex max-w-6xl items-start gap-4 rounded-2xl border border-chili bg-garnet/40 p-5 sm:items-center sm:p-6">
+        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-chili text-lg">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </span>
+        <div>
+          <h2 class="font-display text-xl font-semibold">No recipes found</h2>
+          <p id="alertMessage" class="mt-1 text-cream/80">
+            We couldn't find a recipe for that search. Check the spelling or try another dish or ingredient.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS (static data) ============ -->
+    <section id="recipesSection" class="px-4 py-16 sm:px-6" aria-labelledby="resultsTitle">
+      <div class="mx-auto max-w-6xl">
+        <h2 id="resultsTitle" class="font-display text-3xl font-bold">Recipes</h2>
+
+        <div id="recipesGrid" class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+
+          <!-- Card 1 -->
+          <article class="recipe-card relative flex flex-col pt-16">
+            <div class="recipe-plate absolute left-1/2 top-0 z-10 size-36 -translate-x-1/2 rounded-full bg-claret p-1.5 shadow-2xl shadow-black/60 ring-4 ring-espresso">
+              <img
+                src="http://forkify-api.herokuapp.com/images/100111309d9.jpg"
+                alt="Double Crust Stuffed Pizza"
+                class="size-full rounded-full bg-garnet object-cover"
+              >
+            </div>
+
+            <div class="recipe-body flex flex-1 flex-col items-center rounded-[2rem] border border-claret bg-bordeaux px-6 pb-6 pt-24 text-center">
+              <p class="inline-flex items-center gap-2 rounded-full bg-claret/60 px-3 py-1 text-sm text-cream/80">
+                <i class="fa-solid fa-store text-xs"></i>
+                All Recipes
+              </p>
+              <h3 class="mt-4 mb-6 line-clamp-2 min-h-15 font-display text-2xl font-semibold leading-tight">
+                Double Crust Stuffed Pizza
+              </h3>
+              <button
+                type="button"
+                class="view-recipe-btn mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-garnet px-5 py-3 font-semibold after:absolute after:inset-0 after:z-20"
+              >
+                View recipe
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="recipe-card relative flex flex-col pt-16">
+            <div class="recipe-plate absolute left-1/2 top-0 z-10 size-36 -translate-x-1/2 rounded-full bg-claret p-1.5 shadow-2xl shadow-black/60 ring-4 ring-espresso">
+              <img
+                src="http://forkify-api.herokuapp.com/images/minifruitpizzas52c00.jpg"
+                alt="Mini Fruit Pizzas"
+                class="size-full rounded-full bg-garnet object-cover"
+              >
+            </div>
+
+            <div class="recipe-body flex flex-1 flex-col items-center rounded-[2rem] border border-claret bg-bordeaux px-6 pb-6 pt-24 text-center">
+              <p class="inline-flex items-center gap-2 rounded-full bg-claret/60 px-3 py-1 text-sm text-cream/80">
+                <i class="fa-solid fa-store text-xs"></i>
+                Two Peas and Their Pod
+              </p>
+              <h3 class="mt-4 mb-6 line-clamp-2 min-h-15 font-display text-2xl font-semibold leading-tight">
+                Mini Fruit Pizzas
+              </h3>
+              <button
+                type="button"
+                class="view-recipe-btn mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-garnet px-5 py-3 font-semibold after:absolute after:inset-0 after:z-20"
+              >
+                View recipe
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ RECIPE MODAL (hidden until a recipe is clicked) ============ -->
+  <div id="recipeModal" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div id="modalOverlay" class="modal-overlay flex h-full items-center justify-center bg-espresso/85 p-4 backdrop-blur-sm sm:p-6">
+      <div class="modal-panel relative w-full max-w-5xl">
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close recipe"
+          class="close-btn absolute right-5 top-3 z-20 grid size-11 place-items-center rounded-full border border-claret bg-espresso/80 text-lg"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-scroll max-h-[88dvh] overflow-y-auto rounded-[2rem] border border-claret bg-bordeaux">
+
+          <!-- Recipe details -->
+          <div id="recipeDetails">
+            <div class="grid lg:grid-cols-5">
+
+              <figure class="relative min-h-72 lg:col-span-2">
+                <img
+                  id="detailsImage"
+                  src="http://forkify-api.herokuapp.com/images/minifruitpizzas52c00.jpg"
+                  alt="Mini Fruit Pizzas"
+                  class="absolute inset-0 size-full bg-garnet object-cover"
+                >
+              </figure>
+
+              <div class="p-6 sm:p-10 lg:col-span-3">
+                <p class="inline-flex items-center gap-2 rounded-full bg-claret/60 px-3 py-1 text-sm text-cream/80">
+                  <i class="fa-solid fa-store text-xs"></i>
+                  <span id="detailsPublisher">Two Peas and Their Pod</span>
+                </p>
+
+                <h2 id="detailsTitle" class="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">
+                  Mini Fruit Pizzas
+                </h2>
+
+                <ul class="mt-6 flex flex-wrap gap-3">
+                  <li class="inline-flex items-center gap-3 rounded-full border border-claret bg-espresso/60 py-1.5 pl-1.5 pr-5">
+                    <span class="grid size-8 place-items-center rounded-full bg-chili text-sm"><i class="fa-regular fa-clock"></i></span>
+                    <span><span id="detailsTime" class="font-semibold">120</span> minutes</span>
+                  </li>
+                  <li class="inline-flex items-center gap-3 rounded-full border border-claret bg-espresso/60 py-1.5 pl-1.5 pr-5">
+                    <span class="grid size-8 place-items-center rounded-full bg-chili text-sm"><i class="fa-solid fa-users"></i></span>
+                    <span><span id="detailsServings" class="font-semibold">4</span> servings</span>
+                  </li>
+                </ul>
+
+                <h3 class="mt-10 font-display text-2xl font-semibold">Ingredients</h3>
+
+                <ul id="ingredientsList" class="mt-4">
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 cup</span>
+                    <span class="text-cream/80">unsalted butter room temperature</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.67 cup</span>
+                    <span class="text-cream/80">granulated sugar</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1</span>
+                    <span class="text-cream/80">large egg</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
+                    <span class="text-cream/80">lemon zest</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
+                    <span class="text-cream/80">vanilla extract</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1.25 cups</span>
+                    <span class="text-cream/80">all-purpose flour</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
+                    <span class="text-cream/80">baking soda</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
+                    <span class="text-cream/80">cream of tartar</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.25 tsp</span>
+                    <span class="text-cream/80">salt</span>
+                  </li>
+
+                  <!-- Group heading: an ingredient with quantity: null -->
+                  <li class="ingredient-group mt-8 border-b-2 border-chili pb-2 font-display text-lg font-semibold">
+                    For the cream cheese frosting:
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1</span>
+                    <span class="text-cream/80">package of cream cheese</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">2 tbsps</span>
+                    <span class="text-cream/80">granulated sugar</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 cup</span>
+                    <span class="text-cream/80">powdered sugar</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tbsp</span>
+                    <span class="text-cream/80">fresh lemon juice</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
+                    <span class="text-cream/80">lemon zest</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
+                    <span class="text-cream/80">vanilla extract</span>
+                  </li>
+
+                  <li class="ingredient-group mt-8 border-b-2 border-chili pb-2 font-display text-lg font-semibold">
+                    Fruit for decorating:
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0"></span>
+                    <span class="text-cream/80">Strawberries sliced</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0"></span>
+                    <span class="text-cream/80">Blueberries</span>
+                  </li>
+                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
+                    <span class="w-24 shrink-0"></span>
+                    <span class="text-cream/80">Blackberries</span>
+                  </li>
+                </ul>
+
+                <a
+                  id="detailsSource"
+                  href="http://www.twopeasandtheirpod.com/mini-fruit-pizzas/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="search-btn mt-10 inline-flex items-center gap-3 rounded-full bg-chili px-7 py-3.5 font-semibold text-cream"
+                >
+                  View full directions
+                  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recipe error (shown instead of the details when fetching the recipe fails) -->
+          <div id="recipeError" class="hidden px-6 py-20 text-center" role="alert">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-chili text-2xl">
+              <i class="fa-regular fa-face-frown"></i>
+            </span>
+            <h2 class="mt-6 font-display text-3xl font-bold">This recipe didn't load</h2>
+            <p id="recipeErrorMessage" class="mx-auto mt-3 max-w-md text-cream/80">
+              The recipe details could not be retrieved. Check your connection, then select the recipe again.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
     <script src="js/index.js"></script>
-  </body>
+  </div>
 </html>

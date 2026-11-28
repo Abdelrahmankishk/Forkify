@@ -121,159 +121,28 @@
           id="closeModalBtn"
           type="button"
           aria-label="Close recipe"
-          class="close-btn absolute right-5 top-3 z-20 grid size-11 place-items-center rounded-full border border-claret bg-espresso/80 text-lg"
+          class="cursor-pointer close-btn absolute right-5 top-3 z-20 grid size-11 place-items-center rounded-full border border-claret bg-espresso/80 text-lg"
         >
           <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <div class="modal-scroll max-h-[88dvh] overflow-y-auto rounded-[2rem] border border-claret bg-bordeaux">
+        <div  class="modal-scroll max-h-[88dvh] overflow-y-auto rounded-[2rem] border border-claret bg-bordeaux">
 
           <!-- Recipe details -->
-          <div id="recipeDetails">
-            <div class="grid lg:grid-cols-5">
-
-              <figure class="relative min-h-72 lg:col-span-2">
-                <img
-                  id="detailsImage"
-                  src="http://forkify-api.herokuapp.com/images/minifruitpizzas52c00.jpg"
-                  alt="Mini Fruit Pizzas"
-                  class="absolute inset-0 size-full bg-garnet object-cover"
-                >
-              </figure>
-
-              <div class="p-6 sm:p-10 lg:col-span-3">
-                <p class="inline-flex items-center gap-2 rounded-full bg-claret/60 px-3 py-1 text-sm text-cream/80">
-                  <i class="fa-solid fa-store text-xs"></i>
-                  <span id="detailsPublisher">Two Peas and Their Pod</span>
-                </p>
-
-                <h2 id="detailsTitle" class="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">
-                  Mini Fruit Pizzas
-                </h2>
-
-                <ul class="mt-6 flex flex-wrap gap-3">
-                  <li class="inline-flex items-center gap-3 rounded-full border border-claret bg-espresso/60 py-1.5 pl-1.5 pr-5">
-                    <span class="grid size-8 place-items-center rounded-full bg-chili text-sm"><i class="fa-regular fa-clock"></i></span>
-                    <span><span id="detailsTime" class="font-semibold">120</span> minutes</span>
-                  </li>
-                  <li class="inline-flex items-center gap-3 rounded-full border border-claret bg-espresso/60 py-1.5 pl-1.5 pr-5">
-                    <span class="grid size-8 place-items-center rounded-full bg-chili text-sm"><i class="fa-solid fa-users"></i></span>
-                    <span><span id="detailsServings" class="font-semibold">4</span> servings</span>
-                  </li>
-                </ul>
-
-                <h3 class="mt-10 font-display text-2xl font-semibold">Ingredients</h3>
-
-                <ul id="ingredientsList" class="mt-4">
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 cup</span>
-                    <span class="text-cream/80">unsalted butter room temperature</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.67 cup</span>
-                    <span class="text-cream/80">granulated sugar</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1</span>
-                    <span class="text-cream/80">large egg</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
-                    <span class="text-cream/80">lemon zest</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
-                    <span class="text-cream/80">vanilla extract</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1.25 cups</span>
-                    <span class="text-cream/80">all-purpose flour</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
-                    <span class="text-cream/80">baking soda</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
-                    <span class="text-cream/80">cream of tartar</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.25 tsp</span>
-                    <span class="text-cream/80">salt</span>
-                  </li>
-
-                  <!-- Group heading: an ingredient with quantity: null -->
-                  <li class="ingredient-group mt-8 border-b-2 border-chili pb-2 font-display text-lg font-semibold">
-                    For the cream cheese frosting:
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1</span>
-                    <span class="text-cream/80">package of cream cheese</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">2 tbsps</span>
-                    <span class="text-cream/80">granulated sugar</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 cup</span>
-                    <span class="text-cream/80">powdered sugar</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tbsp</span>
-                    <span class="text-cream/80">fresh lemon juice</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">1 tsp</span>
-                    <span class="text-cream/80">lemon zest</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0 font-semibold tabular-nums">0.5 tsp</span>
-                    <span class="text-cream/80">vanilla extract</span>
-                  </li>
-
-                  <li class="ingredient-group mt-8 border-b-2 border-chili pb-2 font-display text-lg font-semibold">
-                    Fruit for decorating:
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0"></span>
-                    <span class="text-cream/80">Strawberries sliced</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0"></span>
-                    <span class="text-cream/80">Blueberries</span>
-                  </li>
-                  <li class="ingredient flex gap-4 border-b border-claret/60 py-3">
-                    <span class="w-24 shrink-0"></span>
-                    <span class="text-cream/80">Blackberries</span>
-                  </li>
-                </ul>
-
-                <a
-                  id="detailsSource"
-                  href="http://www.twopeasandtheirpod.com/mini-fruit-pizzas/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="search-btn mt-10 inline-flex items-center gap-3 rounded-full bg-chili px-7 py-3.5 font-semibold text-cream"
-                >
-                  View full directions
-                  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
-                </a>
-              </div>
-            </div>
+           <div id="recipeDetails">
+            
           </div>
-
-          <!-- Recipe error (shown instead of the details when fetching the recipe fails) -->
-          <div id="recipeError" class="hidden px-6 py-20 text-center" role="alert">
+<div id="recipeError" class=" px-6 py-20 text-center" role="alert">
             <span class="mx-auto grid size-16 place-items-center rounded-full bg-chili text-2xl">
               <i class="fa-regular fa-face-frown"></i>
             </span>
             <h2 class="mt-6 font-display text-3xl font-bold">This recipe didn't load</h2>
             <p id="recipeErrorMessage" class="mx-auto mt-3 max-w-md text-cream/80">
-              The recipe details could not be retrieved. Check your connection, then select the recipe again.
+              The recipe details could not be retrieved. select the recipe or other recipe.
             </p>
           </div>
-
         </div>
+        
       </div>
     </div>
     <script src="js/index.js"></script>
